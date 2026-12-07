@@ -1,6 +1,6 @@
 const CACHE_NAME = 'textarea-2026-07-18'
 const ASSETS = [
-  '/',
+  './',
 ]
 
 self.addEventListener('install', (event) => {
