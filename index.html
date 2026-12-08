@@ -259,6 +259,16 @@
     visibility: visible;
   }
 
+  #version {
+    position: fixed;
+    left: 15px;
+    bottom: 15px;
+    font: 12px / 1 ui-monospace, monospace;
+    color: rgba(128, 128, 128, 0.5);
+    pointer-events: none;
+    user-select: none;
+  }
+
   @media print {
     .noprint {
       visibility: hidden !important;
@@ -302,6 +312,7 @@
   </a>
 </div>
 <div id="notification" class="noprint"></div>
+<footer id="version" class="noprint">dev</footer>
 <script>
   initUI()
 

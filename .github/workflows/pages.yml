@@ -1,0 +1,42 @@
+name: pages
+
+on:
+  push:
+    branches:
+      - bjh/release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stamp version
+        run: |
+          short="${GITHUB_SHA::7}"
+          sed -i "s|<footer id=\"version\" class=\"noprint\">dev</footer>|<footer id=\"version\" class=\"noprint\">$short</footer>|" index.html
+          sed -i "s|^const CACHE_NAME = .*|const CACHE_NAME = 'textarea-$short'|" sw.js
+          grep -q ">$short</footer>" index.html
+          grep -q "textarea-$short" sw.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
