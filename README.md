@@ -1,5 +1,8 @@
 # [textarea.my](https://textarea.my)
 
+> [!NOTE]
+> This is a modified mirror served at <https://inventhouse.github.io/textarea/>. See [mirror.md](mirror.md) for its changes and how to maintain it.
+
 A _minimalist_ text editor that lives entirely in your browser and stores everything in the URL hash.
 
 <p align="center">
