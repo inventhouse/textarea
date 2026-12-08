@@ -15,6 +15,7 @@ This is a self-hosted mirror of [antonmedv/textarea](https://github.com/antonmed
 - **Relative paths** for the favicon, the service worker's cached page, and the manifest's `start_url`, so the app works from the `/textarea/` subpath instead of only from a domain root.
 - **`noopener,noreferrer`** on links opened from a note, so a linked page can't navigate the editor tab.
 - **Content-Security-Policy** `<meta>` tag allowing images only from this site, so a crafted link's `style` can't load a remote `url()` to track who opens it.
+- **Title detection** works when the leading `# Heading` is the only line, instead of waiting for a newline after it.
 - **This file**, plus the note linking to it at the top of `README.md`.
 
 ## Service worker cache

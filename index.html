@@ -357,7 +357,7 @@
   }
 
   function updateTitle() {
-    const match = article.textContent.match(/^\n*#(.+)\n/)
+    const match = article.textContent.match(/^\n*#[ \t]*([^\n]+)/)
     document.title = match?.[1] ?? 'Textarea'
   }
 
