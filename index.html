@@ -309,7 +309,7 @@
   article.addEventListener('input', debounce(500, save))
   article.addEventListener('blur', save)
   article.addEventListener('click', event => {
-    if (event.target.tagName === 'A') window.open(event.target.getAttribute('href'), '_blank')
+    if (event.target.tagName === 'A') window.open(event.target.getAttribute('href'), '_blank', 'noopener,noreferrer')
   })
   addEventListener('DOMContentLoaded', load)
   addEventListener('hashchange', load)
