@@ -2,6 +2,9 @@
 
 This is a self-hosted mirror of [antonmedv/textarea](https://github.com/antonmedv/textarea), served by GitHub Pages at <https://inventhouse.github.io/textarea/>.
 
+> [!IMPORTANT]
+> Review upstream changes for security and privacy before merging them into `master` (`git fetch upstream && git log -p master..upstream/master`), and address any issues on `bjh/develop` before releasing.
+
 ## Branches
 
 | Branch | Purpose |
